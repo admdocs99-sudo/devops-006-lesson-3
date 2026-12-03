@@ -1,64 +1,16 @@
 <!DOCTYPE html>
-{% load static %}
 <html lang="km" id="htmlRoot">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="/static/icons/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="static/icons/favicon.ico">
     <title>ចូលប្រព័ន្ធ · មន្ទីរពេទ្យខេត្តកំពង់ឆ្នាំង · AdminAgent</title>
-    <link rel="stylesheet" href="/static/css/adminagent-tailwind.min.css">
-    <link rel="stylesheet" href="/static/css/adminagent-toast.css?v=2.1">
-    <script src="/static/js/adminagent-toast.js?v=2.1" defer></script>
-    <script>window.tailwind=window.tailwind||{};</script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Kantumruy Pro', 'Noto Sans Khmer', 'Inter', 'ui-sans-serif', 'system-ui']
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                            950: '#172554',
-                        }
-                    },
-                    animation: {
-                        'float-slow': 'float 8s ease-in-out infinite',
-                        'float-reverse': 'floatRev 9s ease-in-out infinite',
-                        'pulse-subtle': 'pulseSubtle 4s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '50%': { transform: 'translate(20px, -20px) scale(1.05)' },
-                        },
-                        floatRev: {
-                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '50%': { transform: 'translate(-20px, 20px) scale(0.95)' },
-                        },
-                        pulseSubtle: {
-                            '0%, 100%': { opacity: '0.35' },
-                            '50%': { opacity: '0.65' },
-                        }
-                    }
-                }
-            }
-        };
-    </script>
-    <link href="{% static 'fonts/khmer-fonts.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/adminagent-tailwind.min.css">
+    <link rel="stylesheet" href="static/css/adminagent-toast.css?v=2.1">
+    <script src="static/js/adminagent-toast.js?v=2.1" defer></script>
+    <link href="static/fonts/khmer-fonts.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="/static/vendor/lucide-0.468.0.js"></script>
+    <script src="static/vendor/lucide-0.468.0.js"></script>
     <style>
         body {
             font-family: 'Kantumruy Pro', 'Noto Sans Khmer', 'Inter', sans-serif;
@@ -130,7 +82,6 @@
 </head>
 <body class="bg-ambient-light min-h-screen text-slate-800 dark:text-slate-100 flex flex-col justify-between selection:bg-blue-500 selection:text-white transition-colors duration-300 relative overflow-x-hidden">
 
-    {% include "core/_partials/toast_messages.html" %}
 
     <!-- Decorative Background Elements -->
     <div class="fixed inset-0 bg-grid-pattern pointer-events-none opacity-60 z-0"></div>
@@ -141,13 +92,13 @@
     <!-- Top Navigation Header -->
     <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between z-20 relative">
         <!-- Logo / Brand Link -->
-        <a href="/" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-2xl p-1 -m-1">
+        <a href="login.html" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-2xl p-1 -m-1">
             <div class="relative">
                 <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl blur-sm opacity-30 group-hover:opacity-60 transition duration-300"></div>
-                <img src="/static/icons/hospital_logo_transparent.png" 
+                <img src="static/icons/hospital_logo_transparent.png" 
                      alt="មន្ទីរពេទ្យខេត្តកំពង់ឆ្នាំង" 
                      class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl object-contain bg-white dark:bg-slate-800/90 p-1 border border-slate-200/80 dark:border-slate-700/80 shadow-md group-hover:scale-105 transition-transform duration-300"
-                     onerror="this.onerror=null; this.src='/static/icons/icon-192.png'">
+                     onerror="this.onerror=null; this.src='static/icons/icon-192.png'">
             </div>
             <div>
                 <div class="flex items-center gap-2">
@@ -160,13 +111,13 @@
 
         <!-- Right Quick Links & Theme Toggle -->
         <div class="flex items-center gap-2 sm:gap-2.5">
-            <a href="{% url 'public_announcement_list' %}" 
+            <a href="#" data-demo-link
                class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 text-xs font-semibold shadow-sm hover:shadow transition-all group">
                 <i data-lucide="briefcase" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform"></i>
                 <span>ការប្រកាសការងារ</span>
             </a>
 
-            <a href="{% url 'official_self_update' %}" 
+            <a href="#" data-demo-link
                class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 text-xs font-semibold shadow-sm hover:shadow transition-all group">
                 <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform"></i>
                 <span>បច្ចុប្បន្នភាពមន្ត្រី</span>
@@ -227,8 +178,7 @@
                         </div>
 
                         <!-- Login Form -->
-                        <form id="loginForm" method="post" class="space-y-4" autocomplete="on">
-                            {% csrf_token %}
+                        <form id="loginForm" class="space-y-4" autocomplete="on">
 
                             <!-- Username Field -->
                             <div class="space-y-1.5">
@@ -290,22 +240,28 @@
                             <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 text-center">
                                 <p class="text-xs text-slate-500 dark:text-slate-400">
                                     <span>មិនទាន់មានគណនីចូលប្រព័ន្ធ?</span>
-                                    <a href="{% url 'staff_register_verify' %}" class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-bold ml-1 hover:underline transition">
+                                    <a href="#" data-demo-link class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-bold ml-1 hover:underline transition">
                                         <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
                                         <span>ចុះឈ្មោះបុគ្គលិក</span>
                                     </a>
                                 </p>
                             </div>
+
+                            <!-- Static demo credentials -->
+                            <p class="text-[11px] text-slate-400 dark:text-slate-500 text-center pt-1">
+                                គណនីសាកល្បង៖ <span class="font-mono font-semibold text-slate-500 dark:text-slate-400">admin</span> /
+                                <span class="font-mono font-semibold text-slate-500 dark:text-slate-400">Admin@12345</span>
+                            </p>
                         </form>
 
                         <!-- Mobile Quick Links -->
                         <div class="sm:hidden mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-2 gap-2">
-                            <a href="{% url 'public_announcement_list' %}" 
+                            <a href="#" data-demo-link
                                class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-[11px] font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition text-center">
                                 <i data-lucide="briefcase" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400"></i>
                                 <span>ការងារ</span>
                             </a>
-                            <a href="{% url 'official_self_update' %}" 
+                            <a href="#" data-demo-link
                                class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-[11px] font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition text-center">
                                 <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
                                 <span>បច្ចុប្បន្នភាព</span>
@@ -322,11 +278,9 @@
                     <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
                     <span>256-bit SSL Data Encryption · ប្រព័ន្ធសុវត្ថិភាពខ្ពស់</span>
                 </div>
-                {% if APP_VERSION %}
                 <div class="text-[11px] text-slate-400 dark:text-slate-500 font-mono">
-                    AdminAgent v{{ APP_VERSION }}
+                    AdminAgent v3.0.0
                 </div>
-                {% endif %}
             </div>
 
         </div>
@@ -334,7 +288,7 @@
 
     <!-- Footer -->
     <footer class="w-full max-w-6xl mx-auto px-4 py-4 sm:py-5 text-center text-xs text-slate-500 dark:text-slate-400 font-medium z-10 relative">
-        &copy; {% now "Y" %} មន្ទីរពេទ្យខេត្តកំពង់ឆ្នាំង · រក្សាសិទ្ធិគ្រប់យ៉ាងដោយ <span class="text-slate-700 dark:text-slate-300 font-bold">AdminAgent</span>
+        &copy; <span id="footerYear">2026</span> មន្ទីរពេទ្យខេត្តកំពង់ឆ្នាំង · រក្សាសិទ្ធិគ្រប់យ៉ាងដោយ <span class="text-slate-700 dark:text-slate-300 font-bold">AdminAgent</span>
     </footer>
 
     <!-- Help Modal Dialog -->
@@ -431,19 +385,67 @@
             pwInput.addEventListener('keydown', checkCaps);
         })();
 
-        // Form Submit Loading Feedback
-        document.getElementById('loginForm').addEventListener('submit', function(e){
-            var btn = document.getElementById('submitBtn');
-            var txt = document.getElementById('btnText');
-            var icon = document.getElementById('btnIcon');
-            var spinner = document.getElementById('btnSpinner');
+        // Static demo login (no backend)
+        (function(){
+            var DEMO_USERNAME = 'admin';
+            var DEMO_PASSWORD = 'Admin@12345';
 
-            txt.textContent = 'កំពុងផ្ទៀងផ្ទាត់...';
-            icon.classList.add('hidden');
-            spinner.classList.remove('hidden');
-            btn.disabled = true;
-            btn.classList.add('opacity-90', 'cursor-not-allowed');
+            document.getElementById('loginForm').addEventListener('submit', function(e){
+                e.preventDefault();
+                var btn = document.getElementById('submitBtn');
+                var txt = document.getElementById('btnText');
+                var icon = document.getElementById('btnIcon');
+                var spinner = document.getElementById('btnSpinner');
+                var username = document.getElementById('id_username').value.trim();
+                var password = document.getElementById('id_password').value;
+
+                txt.textContent = 'កំពុងផ្ទៀងផ្ទាត់...';
+                icon.classList.add('hidden');
+                spinner.classList.remove('hidden');
+                btn.disabled = true;
+                btn.classList.add('opacity-90', 'cursor-not-allowed');
+
+                window.setTimeout(function(){
+                    txt.textContent = 'ចូលប្រព័ន្ធ';
+                    icon.classList.remove('hidden');
+                    spinner.classList.add('hidden');
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-90', 'cursor-not-allowed');
+
+                    if (username === DEMO_USERNAME && password === DEMO_PASSWORD) {
+                        AdminAgentToast.show({
+                            level: 'success',
+                            title: 'ជោគជ័យ',
+                            message: 'ចូលប្រព័ន្ធបានជោគជ័យ! (គំរូ static គ្មាន server)'
+                        });
+                    } else {
+                        AdminAgentToast.show({
+                            level: 'error',
+                            title: 'កំហុស',
+                            message: 'ឈ្មោះអ្នកប្រើប្រាស់ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ។ សាកល្បង admin / Admin@12345។'
+                        });
+                    }
+                }, 700);
+            });
+        })();
+
+        // Demo-only links (no other pages in this static build)
+        document.querySelectorAll('[data-demo-link]').forEach(function(link){
+            link.addEventListener('click', function(e){
+                e.preventDefault();
+                if (window.AdminAgentToast) {
+                    AdminAgentToast.show({
+                        level: 'info',
+                        title: 'ដំណឹង',
+                        message: 'ទំព័រនេះមិនមាននៅក្នុង static demo ទេ។'
+                    });
+                }
+            });
         });
+
+        // Footer year
+        var yearEl = document.getElementById('footerYear');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
 
         // Help Modal Controls
         function showHelpModal() {

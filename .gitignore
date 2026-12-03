@@ -1,6 +1,1 @@
-__pycache__/
-*.py[cod]
-.venv/
-db.sqlite3
-staticfiles/
 .DS_Store
